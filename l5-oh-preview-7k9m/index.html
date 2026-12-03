@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neuro-Inclusive Management — Oxford Health NHS (Level 5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-cream bg-polyhedra">
+  <!-- Full-bleed background canvas (3D Wireframe Polyhedra / Grid / Dots / Clean) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed 16:9 presentation stage scaled smoothly to fill any viewport -->
+  <div id="stage-viewport">
+    <div id="stage" class="stage">
+      <div id="slides-layer"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Persistent Swiss HUD Bar -->
+  <footer class="hud" id="hud" role="navigation" aria-label="Presentation controls">
+    <div class="hud-left">
+      <button class="hud-title-btn" id="hud-title-btn" title="Open Slide Overview (G)">
+        <span class="hud-num" id="hud-num">01</span>
+        <span class="hud-slash">/</span>
+        <span class="hud-total" id="hud-total">28</span>
+        <span class="hud-label" id="hud-label">NEURO-INCLUSIVE MANAGEMENT</span>
+        <span class="hud-caret">▾</span>
+      </button>
+    </div>
+
+    <div class="hud-progress" id="hud-progress" aria-label="Slide progress"></div>
+
+    <div class="hud-controls">
+      <button class="hud-pill" id="btn-bg" title="Cycle background (B)">
+        <span class="hud-key">B</span>
+        <span id="bg-mode-label">Polyhedra</span>
+      </button>
+      <button class="hud-pill" id="btn-trans" title="Cycle transition mode (T)">
+        <span class="hud-key">T</span>
+        <span id="trans-mode-label">auto · fade</span>
+      </button>
+      <button class="hud-pill" id="btn-grid" title="Slide overview grid (G)">
+        <span class="hud-key">G</span>
+        <span>Grid</span>
+      </button>
+      <button class="hud-pill" id="btn-notes" title="Open Presenter View (P)">
+        <span class="hud-key">P</span>
+        <span>Notes</span>
+      </button>
+      <button class="hud-pill hud-icon" id="btn-help" title="Keyboard shortcuts (?)">?</button>
+      <button class="hud-pill hud-icon" id="btn-prev" title="Previous (←)">←</button>
+      <button class="hud-pill hud-icon" id="btn-next" title="Next (→ / Space)">→</button>
+    </div>
+  </footer>
+
+  <!-- Slide Overview Grid Modal (G) -->
+  <div class="modal-backdrop" id="grid-modal" hidden>
+    <div class="grid-dialog" role="dialog" aria-label="All slides overview">
+      <div class="modal-top">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow">SLIDE OVERVIEW</span>
+          <span class="modal-sub">28 slides · Click any slide to jump</span>
+        </div>
+        <button class="modal-close" id="grid-close" aria-label="Close overview">ESC</button>
+      </div>
+      <div class="grid-cards" id="grid-cards"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Help Modal (?) -->
+  <div class="modal-backdrop" id="help-modal" hidden>
+    <div class="help-dialog" role="dialog" aria-label="Keyboard shortcuts">
+      <div class="modal-top">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow">PRESENTER CONTROLS</span>
+          <span class="modal-sub">Level 5 Operational Manager Workshop · Oxford Health</span>
+        </div>
+        <button class="modal-close" id="help-close" aria-label="Close help">ESC</button>
+      </div>
+      <div class="help-rows">
+        <div class="help-row"><span class="kbd">→</span><span class="kbd">Space</span><span class="kbd">Click</span><span>Next step or slide</span></div>
+        <div class="help-row"><span class="kbd">←</span><span class="kbd">Backspace</span><span>Previous step or slide</span></div>
+        <div class="help-row"><span class="kbd">Home</span><span class="kbd">End</span><span>Jump to slide 1 or slide 28</span></div>
+        <div class="help-row"><span class="kbd">B</span><span>Cycle background (Polyhedra / Grid / Dots / Clean)</span></div>
+        <div class="help-row"><span class="kbd">T</span><span>Cycle slide transition (auto or lock any of 13 modes)</span></div>
+        <div class="help-row"><span class="kbd">G</span><span>Toggle 28-slide overview grid</span></div>
+        <div class="help-row"><span class="kbd">P</span><span>Open dual-screen Presenter Notes &amp; 60-min timer</span></div>
+        <div class="help-row"><span class="kbd">F</span><span>Toggle fullscreen mode</span></div>
+        <div class="help-row"><span class="kbd">?</span><span>Toggle this shortcuts overlay</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Question MS Forms Survey Preview Modal (Slide 28) -->
+  <div class="modal-backdrop" id="survey-modal" hidden>
+    <div class="help-dialog" style="width:min(720px, 94vw);" role="dialog" aria-label="5-Question Post-Session Evaluation">
+      <div class="modal-top">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow">MS FORMS EVALUATION · TSS2 &amp; TSS3 EVIDENCE</span>
+          <span class="modal-sub">60-Second Post-Session Poll</span>
+        </div>
+        <button class="modal-close" id="survey-close" aria-label="Close survey preview">ESC</button>
+      </div>
+      <ol style="margin-top:16px; padding-left:22px; display:flex; flex-direction:column; gap:11px; font-size:14.5px; line-height:1.45; color:var(--ink-soft);">
+        <li><strong>Confidence Shift (1–5):</strong> How confident do you now feel supporting a team member with hidden learning needs or neurodivergence?</li>
+        <li><strong>Online Learning Environment (TSS3):</strong> How effectively did the live Teams format and interactive labs (Pulse Check, Cognitive Load Lab, Myth Buster, Case Lab) support your learning?</li>
+        <li><strong>Most Useful Operational Tool:</strong> Which takeaway will you apply first (Action-First Comms, £0 Adjustments Builder, 4-Step 1-to-1, or Skills for Life / Access to Work)?</li>
+        <li><strong>One Monday Action:</strong> What is one small change you will implement with your team or in 1-to-1s this week?</li>
+        <li><strong>What Could Improve (TSS2):</strong> What worked best in this online session, and is there anything you would adapt or explore further?</li>
+      </ol>
+    </div>
+  </div>
+
+  <script src="polyhedra.js"></script>
+  <script src="slides-1-14.js"></script>
+  <script src="slides-15-28.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>

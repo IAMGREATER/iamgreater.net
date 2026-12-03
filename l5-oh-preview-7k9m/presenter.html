@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presenter View · Neuro-Inclusive Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ebe9e1;
+      color: #17161b;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: #faf9f5;
+      border-bottom: 1px solid rgba(23, 22, 27, 0.14);
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #ed4229;
+      text-transform: uppercase;
+    }
+    .controls { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      cursor: pointer;
+      border: 1px solid rgba(23, 22, 27, 0.22);
+      background: #ffffff;
+      color: #17161b;
+      padding: 7px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: #17161b; }
+    .btn-primary { background: #ed4229; border-color: #ed4229; color: #ffffff; }
+    .btn-primary:hover { background: #d6361f; }
+    .timer-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      background: #ffffff;
+      border: 1px solid rgba(22, 91, 72, 0.45);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #165b48;
+      cursor: pointer;
+    }
+    .timer-pill.paused { border-color: rgba(237, 66, 41, 0.55); color: #ed4229; }
+    .timer-dot { width: 8px; height: 8px; border-radius: 50%; background: #165b48; }
+    .timer-pill.paused .timer-dot { background: #ed4229; }
+
+    main {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      padding: 20px 24px;
+      min-height: 0;
+    }
+    .preview-pane { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+    .preview-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px; color: #6f6c66; font-weight: 600; letter-spacing: 0.06em;
+    }
+    .iframe-stage {
+      position: relative;
+      flex: 1;
+      background: #ebe9e1;
+      border: 1px solid rgba(23, 22, 27, 0.16);
+      box-shadow: 0 14px 36px rgba(23, 22, 27, 0.10);
+      overflow: hidden;
+    }
+    .iframe-stage iframe {
+      position: absolute; top: 0; left: 0;
+      width: 1280px; height: 720px;
+      border: none; transform-origin: top left; pointer-events: none;
+    }
+    .notes-pane { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+    .card {
+      background: #faf9f5;
+      border: 1px solid rgba(23, 22, 27, 0.12);
+      box-shadow: 0 12px 28px rgba(23, 22, 27, 0.06);
+      padding: 18px 22px;
+    }
+    .notes-card { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+    .card-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 700; color: #ed4229; letter-spacing: 0.08em;
+    }
+    .notes-text { font-size: 15.5px; line-height: 1.56; color: #17161b; white-space: pre-line; }
+    .next-slide-title { font-size: 16px; font-weight: 700; color: #17161b; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">PRESENTER VIEW · OXFORD HEALTH LEVEL 5</div>
+    <div class="controls">
+      <div class="timer-pill" id="timerPill" title="Click to Pause / Resume (Double-click to Reset)">
+        <span class="timer-dot"></span>
+        <span id="timerText">00:00 / 60:00</span>
+      </div>
+      <button class="btn" id="prevBtn">← Prev</button>
+      <button class="btn btn-primary" id="nextBtn">Next →</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="preview-pane">
+      <div class="preview-label">
+        <span id="currentTitle">01 · NEURO-INCLUSIVE MANAGEMENT</span>
+        <span id="slideProgress">01 / 28</span>
+      </div>
+      <div class="iframe-stage" id="iframeStage">
+        <iframe id="mirrorFrame" src="index.html?mirror=1#1" title="Live slide mirror"></iframe>
+      </div>
+    </section>
+
+    <aside class="notes-pane">
+      <div class="card notes-card">
+        <div class="card-eyebrow">FACILITATOR SCRIPT &amp; TEAMS CUES</div>
+        <div class="notes-text" id="notesText">Waiting for main presentation window…</div>
+      </div>
+      <div class="card">
+        <div class="card-eyebrow">UP NEXT</div>
+        <div class="next-slide-title" id="nextTitle">02 · EVERY NHS TEAM IS NEURODIVERSE</div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const ch = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('l5_neuro_inclusive_sync') : null;
+    const mirror = document.getElementById('mirrorFrame');
+    const stage = document.getElementById('iframeStage');
+
+    function fitMirror() {
+      const r = stage.getBoundingClientRect();
+      const s = Math.min(r.width / 1280, r.height / 720);
+      mirror.style.transform = `scale(${s})`;
+    }
+    window.addEventListener('resize', fitMirror);
+    fitMirror();
+
+    function applyState(d) {
+      if (!d || typeof d.slide !== 'number') return;
+      document.getElementById('currentTitle').textContent = d.title || '';
+      document.getElementById('slideProgress').textContent = `${String(d.slide + 1).padStart(2, '0')} / ${String(d.total).padStart(2, '0')}`;
+      document.getElementById('notesText').textContent = d.note || '';
+      document.getElementById('nextTitle').textContent = d.nextTitle || '';
+    }
+
+    if (ch) {
+      ch.onmessage = (e) => {
+        if (e.data?.type === 'state') applyState(e.data);
+      };
+      ch.postMessage({ type: 'request_state' });
+    }
+    try {
+      const saved = localStorage.getItem('l5_neuro_presenter_state');
+      if (saved) applyState(JSON.parse(saved));
+    } catch {}
+
+    document.getElementById('prevBtn').addEventListener('click', () => ch?.postMessage({ type: 'cmd', cmd: 'prev' }));
+    document.getElementById('nextBtn').addEventListener('click', () => ch?.postMessage({ type: 'cmd', cmd: 'next' }));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); ch?.postMessage({ type: 'cmd', cmd: 'next' }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ch?.postMessage({ type: 'cmd', cmd: 'prev' }); }
+    });
+
+    // 60-minute workshop timer
+    let sec = 0;
+    let running = true;
+    const pill = document.getElementById('timerPill');
+    const txt = document.getElementById('timerText');
+    const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    setInterval(() => {
+      if (!running) return;
+      sec += 1;
+      txt.textContent = `${fmt(sec)} / 60:00`;
+    }, 1000);
+    pill.addEventListener('click', () => {
+      running = !running;
+      pill.classList.toggle('paused', !running);
+    });
+    pill.addEventListener('dblclick', () => {
+      sec = 0;
+      txt.textContent = '00:00 / 60:00';
+    });
+  </script>
+</body>
+</html>

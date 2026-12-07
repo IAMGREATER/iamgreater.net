@@ -7,7 +7,7 @@
     'Protected 10% Study Time', 'CognAssist Screening', 'Quiet Admin Pods', 'Ear Defenders / Loops',
     'Coloured Overlays', 'Advance Rota Notice', '3-Heading Templates', 'Side-by-Side Feedback',
     'Cameras Optional', 'Decompression Buffers', '60-Sec Action Recap', 'Early Exam Forecast',
-    'Apprentice LSF (£150/mo)', 'Warm Skills Referral'
+    'Wellbeing Passports', 'Warm Skills Referral'
   ];
 
   function buildCaseAppHtml(caseKey, appTitle, options) {
@@ -438,51 +438,12 @@
       `
     },
 
-    // 24. Hidden Budget & Funding Wins (from 1 Dec SfL Strategy!)
-    {
-      section: 'MANAGER BUDGET SAVERS',
-      hudTitle: 'HIDDEN NHS FUNDING WINS',
-      transition: 'push',
-      notes: `[56:45 – 57:45 · THREE BUDGET GEMS]\nSAY: "Three funding wins most managers don’t realise exist:\n1. Access to Work 6-week rule: 100% DWP-funded equipment & software for new starters or promoted staff in their first 6 weeks — zero cost to your ward — plus 100% funded neurodiversity coaching at any time.\n2. £724 per Functional Skills aim with zero Trust Apprenticeship Levy deduction.\n3. £150 a month in Learning Support Funding when apprentices need dyslexia, ADHD or dyscalculia coaching — again, £0 off your ward budget."`,
-      html: () => `
-        <h2 class="slide-title" style="font-size:46px; margin-top: 14px;">Funding most NHS managers don’t know exists</h2>
-        <div class="funding-grid">
-          <div class="funding-card top-red">
-            <div>
-              <div class="mono-eyebrow text-red">01 · ACCESS TO WORK (6-WEEK RULE)</div>
-              <div style="font-size:74px; font-weight:700; letter-spacing:-0.05em; color:var(--red); margin:24px 0 8px; line-height:0.95;" data-count-to="100" data-suffix="%">100%</div>
-              <div style="font-size:18px; font-weight:700;">DWP-funded (£0 Trust cost)</div>
-            </div>
-            <p style="font-size:15px; line-height:1.45; color:var(--ink-muted);">New starters or newly promoted staff applying within <strong>6 weeks</strong> get 100% funded assistive tech — plus <strong>100% funded ADHD/dyslexia coaching</strong> at any point in service.</p>
-          </div>
-
-          <div class="funding-card top-green">
-            <div>
-              <div class="mono-eyebrow text-green">02 · APPRENTICE FUNCTIONAL SKILLS</div>
-              <div style="font-size:74px; font-weight:700; letter-spacing:-0.05em; color:var(--green); margin:24px 0 8px; line-height:0.95;">£724</div>
-              <div style="font-size:18px; font-weight:700;">per aim (£0 Levy deduction)</div>
-            </div>
-            <p style="font-size:15px; line-height:1.45; color:var(--ink-muted);">19+ apprentices can opt in to Maths &amp; English on their training plan with <strong>zero cost to your ward or Levy pot</strong> — unlocking Band 4/5 &amp; Registered Nurse (RN) progression.</p>
-          </div>
-
-          <div class="funding-card top-blue">
-            <div>
-              <div class="mono-eyebrow" style="color:var(--blue);">03 · LEARNING SUPPORT FUNDING</div>
-              <div style="font-size:74px; font-weight:700; letter-spacing:-0.05em; color:var(--blue); margin:24px 0 8px; line-height:0.95;">£150<span style="font-size:28px;">/mo</span></div>
-              <div style="font-size:18px; font-weight:700;">dedicated support (£0 Levy)</div>
-            </div>
-            <p style="font-size:15px; line-height:1.45; color:var(--ink-muted);">Already-funded <strong>CognAssist</strong> screening + monthly ILP support unlocks £150/month for apprentices with dyslexia, ADHD, or dyscalculia.</p>
-          </div>
-        </div>
-      `
-    },
-
-    // 25. Promoting Skills for Life (Referral Engine)
+    // 24. Promoting Skills for Life (Referral Engine)
     {
       section: 'PROMOTING SKILLS FOR LIFE',
       hudTitle: 'SKILLS FOR LIFE REFERRAL HUB',
       transition: 'zoom',
-      notes: `[57:45 – 58:30 · SKILLS FOR LIFE REFERRAL HUB]\nSAY: "Here’s our home team — Taniya, Jayne and me in Oxford Health L&D Skills for Life! Whether it’s a quick 6-to-10-week Entry 3 confidence win, Level 1 or 2 Maths and English for Registered Nurse progression, or our Digital Functional Skills trial, send interested staff to functionalskills@oxfordhealth.nhs.uk early — 100% online and built around shift patterns."`,
+      notes: `[57:45 – 58:30 · SKILLS FOR LIFE REFERRAL HUB]\nSAY: "Here’s our home team — Taniya, Jayne and me in Oxford Health L&D Skills for Life! Whether it’s a Confidence with Numbers refresher, Level 1 or 2 Maths and English for Registered Nurse progression, or our Digital Functional Skills trial, send interested staff to functionalskills@oxfordhealth.nhs.uk early — 100% online and built around shift patterns."`,
       html: () => `
         <div class="split-stage" style="grid-template-columns: 455px 1fr;">
           <div class="split-left">
@@ -531,13 +492,13 @@
               <div class="mac-bar">
                 <div class="mac-dots"><span></span><span></span><span></span></div>
                 <span>skills_for_life_referral_hub.app</span>
-                <span>69% COMPLETION · 82% L2 MATHS PASS</span>
+                <span>69% EXAM PASS · 100% L1 MATHS</span>
               </div>
               <div class="mac-body" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
                 <div style="background:#faf9f5; border:1px solid var(--hairline-light); border-top:3px solid var(--red); padding:16px;">
                   <div class="mono-eyebrow text-red">FAST-TRACK CONFIDENCE</div>
-                  <div style="font-size:19px; font-weight:700; margin-top:6px;">Entry 3 Maths (6–10 wks)</div>
-                  <p style="font-size:13.5px; color:var(--ink-muted); margin-top:6px; line-height:1.42;">Quick, recognised qualification for Band 2/3 staff and CareNotes/drug-calc confidence — fastest win before L1/L2.</p>
+                  <div style="font-size:19px; font-weight:700; margin-top:6px;">Confidence with Numbers</div>
+                  <p style="font-size:13.5px; color:var(--ink-muted); margin-top:6px; line-height:1.42;">Practical, anxiety-free refresher for everyday NHS numbers and drug-calculation confidence before Level 1/2.</p>
                 </div>
 
                 <div style="background:#faf9f5; border:1px solid var(--hairline-light); border-top:3px solid var(--green); padding:16px;">
@@ -564,7 +525,7 @@
       `
     },
 
-    // 26. Everyday Inclusive Habits (Pill Grid — Brandon S21)
+    // 25. Everyday Inclusive Habits (Pill Grid — Brandon S21)
     {
       section: 'QUICK WINS',
       hudTitle: '26 ZERO-COST HABITS',
@@ -588,7 +549,7 @@
       `
     },
 
-    // 27. Closing Manifesto (Brandon S39 Floating Orbit, 2 steps)
+    // 26. Closing Manifesto (Brandon S39 Floating Orbit, 2 steps)
     {
       hudTitle: 'DESIGN FOR THE EDGES',
       transition: 'zoom',
@@ -623,7 +584,7 @@
       }
     },
 
-    // 28. Commitment & 60-Second Feedback (Brandon S40 Finale)
+    // 27. Commitment & 60-Second Feedback (Brandon S40 Finale)
     {
       section: 'NEXT STEPS',
       hudTitle: 'ONE COMMITMENT & FEEDBACK',
@@ -637,8 +598,8 @@
             <div class="hire-rows interactive-zone" id="habit-rows" style="margin-top:18px;">
               <button class="habit-row" data-copy="My Monday habit: Send meeting agendas 48h early with 3 bold action bullets."><span>01</span>Send agendas 48h early + 3 bold actions</button>
               <button class="habit-row" data-copy="My Monday habit: Ask 'What helps you do your best work?' in my next 1-to-1."><span>02</span>Ask “What helps you do your best work?”</button>
-              <button class="habit-row" data-copy="My Monday habit: Flag 6-week Access to Work & Wellbeing Passports in inductions."><span>03</span>Flag 6-week Access to Work &amp; Passports</button>
-              <button class="habit-row" data-copy="My Monday habit: Refer interested staff early to Skills for Life (Entry 3–L2)."><span>04</span>Warm-refer staff to Skills for Life early</button>
+              <button class="habit-row" data-copy="My Monday habit: Share Wellbeing Passports and Skills for Life support early with my team."><span>03</span>Share Wellbeing Passports &amp; Skills for Life early</button>
+              <button class="habit-row" data-copy="My Monday habit: Refer interested staff early to Skills for Life (Level 1–2 &amp; Digital)."><span>04</span>Warm-refer staff to Skills for Life early</button>
             </div>
             <div class="interactive-zone" style="margin-top:22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
               <button class="swiss-btn primary" data-copy="functionalskills@oxfordhealth.nhs.uk" style="font-size:14px; padding:11px 18px;">functionalskills@oxfordhealth.nhs.uk 📋</button>
@@ -1409,7 +1370,7 @@
       t.addEventListener('click', () => t.classList.toggle('is-open'));
     });
 
-    // 10. Slide 25 & 28: Clipboard Copy & Monday Habits + QR Feedback
+    // 10. Slide 24 & 27: Clipboard Copy & Monday Habits + QR Feedback
     const toastEl = root.querySelector('#copy-toast');
     const copyText = async (txt, el) => {
       try { await navigator.clipboard.writeText(txt); } catch {}

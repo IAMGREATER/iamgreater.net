@@ -6,51 +6,138 @@
   <title>Client Filing | IAMGREATER</title>
   <meta name="description" content="Client Filing saves the papers clients send on WhatsApp or by email into an office's own Dropbox, Google Drive or OneDrive, with clear names.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231c2b24'/><text x='50%25' y='68%25' text-anchor='middle' font-size='60' font-family='Georgia,serif' fill='%23f5f1ea'>G</text></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body { margin: 0; background: #f5f1ea; color: #3d423f; font: 1rem/1.65 'Inter', system-ui, sans-serif; }
-    main, footer { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
-    footer { border-top: 1px solid #ddd5c8; padding-block: 28px 48px; font-size: 0.88rem; color: #5f6863; }
-    h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: #1b1d1c; line-height: 1.15; }
-    h1 { font-size: 2.8rem; margin: 20px 0 8px; }
-    h2 { font-size: 1.7rem; margin: 40px 0 8px; }
+    img, video { display: block; max-width: 100%; }
     a { color: #2f6b4f; }
-    li { margin: 6px 0; }
-    .table { overflow-x: auto; }
-    table { border-collapse: collapse; width: 100%; min-width: 520px; }
-    th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid #ddd5c8; }
-    th { color: #1b1d1c; }
+    h1, h2, h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: #1b1d1c; line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2.9rem, 6vw, 4.8rem); }
+    h2 { font-size: clamp(2.1rem, 4vw, 3rem); }
+    h3 { font-size: 1.65rem; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .eyebrow { font: 500 .72rem 'JetBrains Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: #2f6b4f; margin: 0 0 16px; }
+    header { position: sticky; top: 0; z-index: 5; background: #f5f1ea; border-bottom: 1px solid #ddd5c8; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+    .mark { text-decoration: none; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .mark b { font: 400 1.6rem/1 'Instrument Serif', Georgia, serif; color: #1b1d1c; }
+    .mark span { font: .66rem 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; }
+    nav { display: flex; align-items: center; gap: 26px; }
+    nav a:not(.btn) { color: #3d423f; text-decoration: none; font-size: .93rem; }
+    nav a:not(.btn):hover { color: #2f6b4f; }
+    .btn { display: inline-block; padding: 13px 22px; border-radius: 4px; background: #2f6b4f; color: #fff; text-decoration: none; font-weight: 500; font-size: .95rem; white-space: nowrap; }
+    .btn:hover { background: #24372e; }
+    .btn.line { background: none; color: #1b1d1c; box-shadow: inset 0 0 0 1px #bdb4a5; }
+    .btn.line:hover { background: #fbf9f5; }
+    a:focus-visible, video:focus-visible { outline: 3px solid #e08a00; outline-offset: 3px; }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; padding-block: 70px 84px; }
+    .hero p.lead { font-size: 1.14rem; margin: 22px 0 30px; max-width: 34em; }
+    .hero img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; object-position: 58% 50%; border-radius: 14px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    section { padding-block: 84px; }
+    .white { background: #fff; }
+    .head { max-width: 720px; margin-bottom: 40px; }
+    .head p:last-child { margin: 16px 0 0; }
+    video { width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #ece6db; border: 1px solid #ddd5c8; }
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .steps li { border-top: 2px solid #2f6b4f; padding-top: 18px; }
+    .steps .n { font: .8rem 'JetBrains Mono', monospace; color: #2f6b4f; }
+    .steps p { margin: 8px 0 0; }
+    .feat { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; }
+    .feat ul { list-style: none; padding: 0; margin: 18px 0 0; }
+    .feat li { padding: 10px 0 10px 28px; border-top: 1px solid #ddd5c8; position: relative; }
+    .feat li::before { content: "✓"; position: absolute; left: 2px; color: #2f6b4f; }
+    .pair { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+    .pair + .pair { margin-top: 72px; }
+    .pair p { margin: 14px 0 0; }
+    .pair img { width: 100%; height: auto; border-radius: 12px; border: 1px solid #ddd5c8; }
+    .pair.flip > div { order: 2; }
+    .pair.flip { grid-template-columns: 1.2fr .8fr; }
+    .how { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
+    .how p { margin: 14px 0 22px; }
+    .small { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; }
+    .small h2 { font-size: 2rem; margin-bottom: 14px; }
+    .small ul { padding-left: 20px; } .small li { margin: 8px 0; }
+    .ask { background: #1c2b24; color: #d6e0da; }
+    .ask h2 { color: #f5f1ea; } .ask a:not(.btn) { color: #b9d6c6; }
+    .ask .btn { background: #f5f1ea; color: #1c2b24; margin-top: 10px; } .ask .btn:hover { background: #fff; }
+    .ask p { max-width: 40em; }
+    footer { padding-block: 30px 48px; font-size: .88rem; color: #5f6863; }
+    @media (max-width: 900px) {
+      .hero, .pair, .pair.flip, .how, .small, .feat { grid-template-columns: 1fr; gap: 32px; }
+      .pair.flip > div { order: 0; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      nav a:not(.btn) { display: none; }
+      section { padding-block: 60px; } .hero { padding-block: 52px 60px; }
+      .hero img { aspect-ratio: 4/3; }
+      .wrap { padding: 0 20px; }
+    }
+    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } .mark span { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
+<header><div class="wrap">
+  <a class="mark" href="./" aria-label="IAMGREATER Business AI home"><b>IAMGREATER</b><span>Business AI</span></a>
+  <nav aria-label="Main"><a href="#features">Features</a><a href="#how">How to use it</a><a href="#files">Your files</a><a class="btn" href="mailto:support@iamgreater.net?subject=Client%20Filing%20demo">Ask for a demo</a></nav>
+</div></header>
 <main>
-  <a href="./">← IAMGREATER Business AI</a>
-  <h1>Client Filing</h1>
-  <p>Client Filing saves the papers your clients send on WhatsApp or by email into your office's own cloud storage, in the right client's folder and with a clear name. It is made for small offices, such as accountants and letting agents.</p>
-
-  <h2>What it does</h2>
-  <ul>
-    <li><strong>Collects.</strong> Clients send photos and documents to your office's WhatsApp Business number, or by email.</li>
-    <li><strong>Reads.</strong> It works out who sent the paper, what it is and its date.</li>
-    <li><strong>Files.</strong> It saves the paper in that client's folder, with a name such as "2026-12 Receipt".</li>
-    <li><strong>Asks.</strong> If it isn't sure, the paper waits in a "To check" list for someone in your office.</li>
-  </ul>
-
-  <h2>Where your files go</h2>
+<div class="wrap hero">
+  <div>
+    <h1>Client Filing</h1>
+    <p class="lead">Client Filing saves the papers your clients send on WhatsApp or by email into your office's own cloud storage, in the right client's folder and with a clear name. It is made for small offices, such as accountants and letting agents.</p>
+    <div class="btns"><a class="btn" href="mailto:support@iamgreater.net?subject=Client%20Filing%20demo">Ask for a demo</a><a class="btn line" href="#watch">Watch the video</a></div>
+  </div>
+  <img src="client-filing/team.jpg" width="1344" height="768" alt="Two people in an office looking at a laptop together">
+</div>
+<section class="white" id="watch"><div class="wrap">
+  <div class="head"><h2>See it in about a minute</h2></div>
+  <video controls preload="none" playsinline poster="client-filing/promo.jpg" aria-label="Client Filing for your office"><source src="client-filing/client-filing-for-your-office.mp4" type="video/mp4"><track kind="captions" srclang="en-GB" label="English" src="client-filing/client-filing-for-your-office.vtt"></video>
+</div></section>
+<section><div class="wrap">
+  <div class="head"><h2>What it does</h2></div>
+  <ol class="steps">
+<li><span class="n">1</span><h3>Collects</h3><p>Clients send photos and documents to your office's WhatsApp Business number, or by email.</p></li>
+<li><span class="n">2</span><h3>Reads</h3><p>It works out who sent the paper, what it is and its date.</p></li>
+<li><span class="n">3</span><h3>Files</h3><p>It saves the paper in that client's folder, with a name such as "2026-12 Receipt".</p></li>
+<li><span class="n">4</span><h3>Asks</h3><p>If it isn't sure, the paper waits in a "To check" list for someone in your office.</p></li>
+  </ol>
+</div></section>
+<section class="white" id="features"><div class="wrap">
+  <div class="head"><h2>Features</h2></div>
+  <div class="feat">
+    <div><h3>Any office</h3><ul><li>Files papers from WhatsApp and email by client, type and month</li><li>Asks you when it isn't sure</li><li>Lists the papers each client still has to send</li><li>Shows deadlines and writes the reminders, for you to read and send</li><li>New client packs: details, papers and a signed letter, from one private link</li><li>A weekly report of what came in and what was filed</li></ul></div>
+    <div><h3>Accountants</h3><ul><li>Payment reminders for your own invoices</li><li>Automatic replies in your own words, once you set them up</li></ul></div>
+    <div><h3>Letting agents</h3><ul><li>Certificate run-out dates</li><li>Each tenant's repair messages and photos kept together</li><li>New tenant packs</li></ul></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="pair"><div><h3>It asks you when it isn't sure</h3><p>The paper waits for someone in your office, with the reason. Choose the client, the type and the month, and it's filed.</p></div><img loading="lazy" src="client-filing/check.webp" alt="A paper waiting under To check, with boxes to choose the client, type and month"></div>
+  <div class="pair flip"><div><h3>It knows what's missing</h3><p>It compares what each client should send with what has arrived, and writes the message asking for the rest. You read it, and you send it.</p></div><img loading="lazy" src="client-filing/missing2.webp" alt="A list of two missing papers for a made-up bakery, with a message ready to send"></div>
+  <div class="pair"><div><h3>It keeps repairs together</h3><p>For letting agents, each tenant's messages and photos sit in one place, with a note of where the repair is up to.</p></div><img loading="lazy" src="client-filing/repairs.webp" alt="A made-up tenant's repair messages and photo, with a box for where it's up to"></div>
+  <p style="margin:36px 0 0;font-size:.9rem;color:#5f6863">Every client, tenant and paper in these pictures and videos is made up.</p>
+</div></section>
+<section class="white" id="how"><div class="wrap how">
+  <video controls preload="none" playsinline poster="client-filing/how.jpg" aria-label="How to use Client Filing"><source src="client-filing/how-to-use-client-filing.mp4" type="video/mp4"><track kind="captions" srclang="en-GB" label="English" src="client-filing/how-to-use-client-filing.vtt"></video>
+  <div><h2>How to use it</h2><p>The video goes through each job in just over three minutes. The guide has the same jobs, one to a page, to keep or print.</p><a class="btn line" href="client-filing/How%20to%20use%20Client%20Filing.pdf">Open the guide (PDF, 13 pages)</a></div>
+</div></section>
+<section id="files"><div class="wrap small">
+  <div><h2>Where your files go</h2>
   <p>Files are saved in storage that belongs to your office: Dropbox, Google Drive or Microsoft OneDrive. You choose one and connect it on that company's own sign-in page.</p>
   <ul>
     <li><strong>Google Drive:</strong> Client Filing asks to see and change only the files it creates. It uses this to make client folders, save papers, open them for you to check, and move them if you correct something.</li>
     <li><strong>Microsoft OneDrive and Dropbox:</strong> it can use only its own app folder.</li>
   </ul>
-  <p>It can't see the other files in your storage. You can end its access at any time in your Google, Microsoft or Dropbox account.</p>
-
-  <h2>Privacy</h2>
-  <p>We don't sell your data, use it for advertising or use it to train AI. Our <a href="privacy.html">privacy policy</a> explains what we handle, why, and how to have it deleted.</p>
-
-  <h2>Contact</h2>
+  <p>It can't see the other files in your storage. You can end its access at any time in your Google, Microsoft or Dropbox account.</p></div>
+  <div><h2>Privacy</h2>
+  <p>We don't sell your data, use it for advertising or use it to train AI. Our <a href="privacy.html">privacy policy</a> explains what we handle, why, and how to have it deleted.</p></div>
+</div></section>
+<section class="ask" id="contact"><div class="wrap"><h2>Contact</h2>
   <p>Client Filing is made by IAMGREATER LTD. To ask for a demo or get help, email <a href="mailto:support@iamgreater.net">support@iamgreater.net</a>.</p>
+<a class="btn" href="mailto:support@iamgreater.net?subject=Client%20Filing%20demo">Ask for a demo</a></div></section>
 </main>
-<footer>IAMGREATER LTD. Registered in England and Wales, company number 17635198. Registered office: 71-75 Shelton Street, London WC2H 9JQ.</footer>
+<footer><div class="wrap">IAMGREATER LTD. Registered in England and Wales, company number 17635198. Registered office: 71-75 Shelton Street, London WC2H 9JQ.</div></footer>
 </body>
 </html>
